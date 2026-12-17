@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   Calculator,
@@ -106,7 +107,7 @@ export default function LandingPage() {
 
   return (
     <div className="pb-16">
-      {/* Hero */}
+      {/* Hero — immediately rendered */}
       <section className="relative overflow-hidden border-b border-line/70 py-16 sm:py-24">
         <PageContainer>
           <div className="mx-auto max-w-3xl text-center">
@@ -114,12 +115,16 @@ export default function LandingPage() {
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Free LLM API Cost Optimizer • No Login Required
             </Badge>
+
             <h1 className="text-4xl font-extrabold tracking-tight text-ink-primary sm:text-5xl lg:text-6xl">
               Stop Overpaying for LLM APIs
             </h1>
+
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Discover cheaper AI models, optimize token usage, and estimate your monthly savings with transparent pricing calculations.
+              Discover cheaper AI models, optimize token usage, and estimate your
+              monthly savings with transparent pricing calculations.
             </p>
+
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 to="/analyze"
@@ -128,6 +133,7 @@ export default function LandingPage() {
                 Analyze My LLM Costs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+
               <a
                 href="#how-it-works"
                 className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-line bg-surface px-6 text-base font-medium text-ink-primary transition-colors hover:bg-surface-elevated sm:w-auto"
@@ -135,8 +141,10 @@ export default function LandingPage() {
                 See How It Works
               </a>
             </div>
+
             <p className="mt-4 text-xs text-ink-secondary">
-              Instant results • Official provider pricing citations • Exportable public reports
+              Instant results • Official provider pricing citations • Exportable
+              public reports
             </p>
           </div>
         </PageContainer>
@@ -151,30 +159,50 @@ export default function LandingPage() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-accent">
                   Why Teams Overpay
                 </p>
+
                 <h2 className="text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-                  One flagship model at launch quietly turns into an oversized monthly bill.
+                  One flagship model at launch quietly turns into an oversized
+                  monthly bill.
                 </h2>
+
                 <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
-                  Most engineering teams wire up a frontier model during prototyping and never revisit it. Nightly ticket tagging, long repeated system prompts, and routine support replies end up billed at flagship real-time rates—even when newer mid-tier models, prompt caching, or 24-hour batch APIs cover the same workload at a fraction of the cost.
+                  Most engineering teams wire up a frontier model during
+                  prototyping and never revisit it. Nightly ticket tagging, long
+                  repeated system prompts, and routine support replies end up
+                  billed at flagship real-time rates—even when newer mid-tier
+                  models, prompt caching, or 24-hour batch APIs cover the same
+                  workload at a fraction of the cost.
                 </p>
               </div>
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-line bg-canvas p-4">
-                  <p className="text-xs font-medium text-ink-secondary">Zero Black-Box Math</p>
+                  <p className="text-xs font-medium text-ink-secondary">
+                    Zero Black-Box Math
+                  </p>
+
                   <p className="mt-1.5 text-sm font-semibold text-ink-primary">
                     100% Deterministic Engine
                   </p>
+
                   <p className="mt-1 text-xs text-ink-secondary">
-                    LLMs only assist with optional plain-English intake—never financial math.
+                    LLMs only assist with optional plain-English intake—never
+                    financial math.
                   </p>
                 </div>
+
                 <div className="rounded-xl border border-line bg-canvas p-4">
-                  <p className="text-xs font-medium text-ink-secondary">Honest Recommendations</p>
+                  <p className="text-xs font-medium text-ink-secondary">
+                    Honest Recommendations
+                  </p>
+
                   <p className="mt-1.5 text-sm font-semibold text-ink-primary">
                     Clear Quality Trade-offs
                   </p>
+
                   <p className="mt-1 text-xs text-ink-secondary">
-                    If your stack is already efficient (&lt;$50/mo savings), we tell you upfront.
+                    If your stack is already efficient (&lt;$50/mo savings), we
+                    tell you upfront.
                   </p>
                 </div>
               </div>
@@ -183,8 +211,11 @@ export default function LandingPage() {
         </PageContainer>
       </section>
 
-      {/* Three-Step Explanation */}
-      <section id="how-it-works" className="py-16 scroll-mt-20">
+      {/* Three-Step Explanation — deferred offscreen rendering */}
+      <section
+        id="how-it-works"
+        className="deferred-section py-16 scroll-mt-20"
+      >
         <PageContainer>
           <SectionHeading
             eyebrow="How It Works"
@@ -192,9 +223,11 @@ export default function LandingPage() {
             description="Built for founders and engineering leads who need clear numbers they can audit in two minutes."
             align="center"
           />
+
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map((step) => {
               const Icon = step.icon;
+
               return (
                 <article
                   key={step.number}
@@ -204,11 +237,16 @@ export default function LandingPage() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
+
                     <span className="font-mono text-xs font-semibold text-ink-secondary">
                       {step.number}
                     </span>
                   </div>
-                  <h3 className="mt-5 text-lg font-semibold text-ink-primary">{step.title}</h3>
+
+                  <h3 className="mt-5 text-lg font-semibold text-ink-primary">
+                    {step.title}
+                  </h3>
+
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                     {step.description}
                   </p>
@@ -219,8 +257,8 @@ export default function LandingPage() {
         </PageContainer>
       </section>
 
-      {/* Supported Providers */}
-      <section className="py-16 border-y border-line/60 bg-surface/30">
+      {/* Supported Providers — deferred offscreen rendering */}
+      <section className="deferred-section py-16 border-y border-line/60 bg-surface/30">
         <PageContainer>
           <SectionHeading
             eyebrow="Multi-Provider Catalog"
@@ -228,6 +266,7 @@ export default function LandingPage() {
             description="Every provider includes verified flagship, mid-tier, and smallest available models with real token, cache, and batch rules. MeterWise AI is independent and unaffiliated with any model vendor."
             align="center"
           />
+
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {providers.map((provider) => (
               <div
@@ -236,15 +275,31 @@ export default function LandingPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-semibold text-ink-primary">{provider.name}</h3>
-                    <Cpu className="h-4 w-4 text-accent-cyan" aria-hidden="true" />
+                    <h3 className="text-base font-semibold text-ink-primary">
+                      {provider.name}
+                    </h3>
+
+                    <Cpu
+                      className="h-4 w-4 text-accent-cyan"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <p className="mt-1 text-xs text-ink-secondary">{provider.categoryLabel}</p>
+
+                  <p className="mt-1 text-xs text-ink-secondary">
+                    {provider.categoryLabel}
+                  </p>
                 </div>
+
                 <ul className="mt-4 space-y-1.5 border-t border-line/70 pt-3 text-xs text-ink-secondary">
                   {provider.models.map((m) => (
-                    <li key={m.modelId} className="flex items-center justify-between gap-2">
-                      <span className="text-ink-primary truncate">{m.displayName}</span>
+                    <li
+                      key={m.modelId}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span className="text-ink-primary truncate">
+                        {m.displayName}
+                      </span>
+
                       <span className="shrink-0 rounded bg-surface-elevated px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-ink-secondary">
                         {m.tier.replace('_', '-')}
                       </span>
@@ -257,17 +312,22 @@ export default function LandingPage() {
         </PageContainer>
       </section>
 
-      {/* Cost Optimization Features */}
-      <section id="features" className="py-16 scroll-mt-20">
+      {/* Cost Optimization Features — deferred offscreen rendering */}
+      <section
+        id="features"
+        className="deferred-section py-16 scroll-mt-20"
+      >
         <PageContainer>
           <SectionHeading
             eyebrow="Optimization Levers"
             title="Four practical levers—modeled sequentially, never double-counted"
             description="Savings compounds carefully across model selection, caching, batching, and routing—plus a separate committed-capacity scenario."
           />
+
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {OPTIMIZATION_FEATURES.map((feature) => {
               const Icon = feature.icon;
+
               return (
                 <div
                   key={feature.title}
@@ -276,8 +336,12 @@ export default function LandingPage() {
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-savings/15 text-savings">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
+
                   <div>
-                    <h3 className="text-base font-semibold text-ink-primary">{feature.title}</h3>
+                    <h3 className="text-base font-semibold text-ink-primary">
+                      {feature.title}
+                    </h3>
+
                     <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                       {feature.description}
                     </p>
@@ -289,20 +353,26 @@ export default function LandingPage() {
         </PageContainer>
       </section>
 
-      {/* Illustrative Savings Preview */}
-      <section className="py-16">
+      {/* Illustrative Savings Preview — deferred offscreen rendering */}
+      <section className="deferred-section py-16">
         <PageContainer>
           <div className="rounded-2xl border border-line bg-gradient-to-br from-surface via-surface to-surface-elevated p-6 sm:p-10">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <Badge tone="amber">Illustrative Example (Sample Output Preview)</Badge>
+                <Badge tone="amber">
+                  Illustrative Example (Sample Output Preview)
+                </Badge>
+
                 <h2 className="mt-3 text-2xl font-bold text-ink-primary">
                   What an optimization breakdown looks like
                 </h2>
+
                 <p className="mt-1 text-sm text-ink-secondary">
-                  Hypothetical SaaS team running 40k support chats + 200k nightly ticket tags on a flagship model.
+                  Hypothetical SaaS team running 40k support chats + 200k nightly
+                  ticket tags on a flagship model.
                 </p>
               </div>
+
               <Link
                 to="/analyze"
                 className="inline-flex h-10 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover"
@@ -314,57 +384,108 @@ export default function LandingPage() {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-line bg-canvas p-5">
-                <p className="text-xs font-medium text-ink-secondary">Illustrative Current Spend</p>
-                <p className="mt-2 font-mono text-2xl font-bold text-ink-primary">$1,480 / mo</p>
-                <p className="mt-1 text-xs text-ink-secondary">Flagship real-time tokens</p>
+                <p className="text-xs font-medium text-ink-secondary">
+                  Illustrative Current Spend
+                </p>
+
+                <p className="mt-2 font-mono text-2xl font-bold text-ink-primary">
+                  $1,480 / mo
+                </p>
+
+                <p className="mt-1 text-xs text-ink-secondary">
+                  Flagship real-time tokens
+                </p>
               </div>
+
               <div className="rounded-xl border border-line bg-canvas p-5">
-                <p className="text-xs font-medium text-ink-secondary">Illustrative Optimized Spend</p>
-                <p className="mt-2 font-mono text-2xl font-bold text-accent-cyan">$310 / mo</p>
-                <p className="mt-1 text-xs text-ink-secondary">Mid-tier + batch + prefix cache</p>
+                <p className="text-xs font-medium text-ink-secondary">
+                  Illustrative Optimized Spend
+                </p>
+
+                <p className="mt-2 font-mono text-2xl font-bold text-accent-cyan">
+                  $310 / mo
+                </p>
+
+                <p className="mt-1 text-xs text-ink-secondary">
+                  Mid-tier + batch + prefix cache
+                </p>
               </div>
+
               <div className="rounded-xl border border-savings/40 bg-savings/10 p-5">
-                <p className="text-xs font-medium text-emerald-200">Illustrative Annual Savings</p>
-                <p className="mt-2 font-mono text-2xl font-bold text-savings">$14,040 / yr</p>
-                <p className="mt-1 text-xs text-emerald-200/90">79% estimated reduction</p>
+                <p className="text-xs font-medium text-emerald-200">
+                  Illustrative Annual Savings
+                </p>
+
+                <p className="mt-2 font-mono text-2xl font-bold text-savings">
+                  $14,040 / yr
+                </p>
+
+                <p className="mt-1 text-xs text-emerald-200/90">
+                  79% estimated reduction
+                </p>
               </div>
             </div>
           </div>
         </PageContainer>
       </section>
 
-      {/* Trust & Transparency Methodology */}
-      <section id="methodology" className="py-16 scroll-mt-20">
+      {/* Trust & Transparency Methodology — deferred offscreen rendering */}
+      <section
+        id="methodology"
+        className="deferred-section py-16 scroll-mt-20"
+      >
         <PageContainer>
           <div className="rounded-2xl border border-line bg-surface p-6 sm:p-10">
             <div className="flex items-start gap-4">
               <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                <ShieldCheck
+                  className="h-6 w-6"
+                  aria-hidden="true"
+                />
               </div>
+
               <div className="space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-accent-cyan">
                   Pricing Methodology & Trust
                 </p>
+
                 <h2 className="text-2xl font-bold text-ink-primary">
                   Transparent assumptions you can inspect and challenge
                 </h2>
+
                 <div className="grid gap-4 text-sm text-ink-secondary md:grid-cols-3">
                   <div className="space-y-1">
-                    <p className="font-semibold text-ink-primary">Verified Official Rates</p>
+                    <p className="font-semibold text-ink-primary">
+                      Verified Official Rates
+                    </p>
+
                     <p>
-                      Every input, output, cache, and batch rate links directly to official provider pricing pages with a verification date.
+                      Every input, output, cache, and batch rate links directly
+                      to official provider pricing pages with a verification
+                      date.
                     </p>
                   </div>
+
                   <div className="space-y-1">
-                    <p className="font-semibold text-ink-primary">Evidence-Backed Tiers</p>
+                    <p className="font-semibold text-ink-primary">
+                      Evidence-Backed Tiers
+                    </p>
+
                     <p>
-                      Model eligibility is grouped per task type (chat, extraction, code, RAG, agentic) using public benchmarks and documented heuristics.
+                      Model eligibility is grouped per task type (chat,
+                      extraction, code, RAG, agentic) using public benchmarks and
+                      documented heuristics.
                     </p>
                   </div>
+
                   <div className="space-y-1">
-                    <p className="font-semibold text-ink-primary">Privacy-First Sharing</p>
+                    <p className="font-semibold text-ink-primary">
+                      Privacy-First Sharing
+                    </p>
+
                     <p>
-                      Public report URLs expose only workload geometry and cost metrics—never your email address or company name.
+                      Public report URLs expose only workload geometry and cost
+                      metrics—never your email address or company name.
                     </p>
                   </div>
                 </div>
@@ -374,14 +495,18 @@ export default function LandingPage() {
         </PageContainer>
       </section>
 
-      {/* FAQ */}
-      <section id="faq" className="py-16 scroll-mt-20">
+      {/* FAQ — deferred offscreen rendering */}
+      <section
+        id="faq"
+        className="deferred-section py-16 scroll-mt-20"
+      >
         <PageContainer>
           <SectionHeading
             eyebrow="FAQ"
             title="Common questions before you run an estimate"
             align="center"
           />
+
           <div className="mx-auto mt-10 max-w-3xl space-y-4">
             {FAQS.map((item) => (
               <details
@@ -390,27 +515,35 @@ export default function LandingPage() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink-primary sm:text-base">
                   <span>{item.question}</span>
+
                   <span className="text-ink-secondary transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">{item.answer}</p>
+
+                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                  {item.answer}
+                </p>
               </details>
             ))}
           </div>
         </PageContainer>
       </section>
 
-      {/* Final CTA */}
-      <section className="pt-8">
+      {/* Final CTA — deferred offscreen rendering */}
+      <section className="deferred-section pt-8">
         <PageContainer>
           <div className="rounded-2xl border border-accent/30 bg-accent/10 p-8 text-center sm:p-12">
             <h2 className="text-2xl font-bold text-ink-primary sm:text-3xl">
               Ready to see what your LLM workloads actually cost?
             </h2>
+
             <p className="mx-auto mt-3 max-w-xl text-sm text-ink-secondary sm:text-base">
-              Enter your current models and volumes—or describe your pipeline in plain English—to get a transparent savings breakdown in under 60 seconds.
+              Enter your current models and volumes—or describe your pipeline in
+              plain English—to get a transparent savings breakdown in under 60
+              seconds.
             </p>
+
             <div className="mt-6">
               <Link
                 to="/analyze"
