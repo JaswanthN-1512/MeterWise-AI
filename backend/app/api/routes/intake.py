@@ -1,4 +1,4 @@
-from decimal import Decimal
+# from decimal import Decimal
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -52,7 +52,16 @@ def parse_workload_intake(
             detail=str(exc),
         ) from exc
 
-    if not settings.openai_api_key.strip():
+    provider = settings.llm_provider.strip().lower()
+
+    if provider == "gemini":
+        api_key = settings.gemini_api_key.strip()
+    elif provider == "openai":
+        api_key = settings.openai_api_key.strip()
+    else:
+        api_key = ""
+
+    if not api_key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=(
@@ -85,7 +94,11 @@ def parse_workload_intake(
             detail=str(exc),
         ) from exc
     except Exception as exc:
-        reconcile_daily_budget(db, reserved_usd=reserved, actual_spent_usd=Decimal("0.000000"))
+        reconcile_daily_budget(
+            db,
+            reserved_usd=reserved,
+            actual_spent_usd=reserved,
+        )
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=(

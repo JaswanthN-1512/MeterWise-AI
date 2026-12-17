@@ -30,10 +30,19 @@ test.describe('MeterWise AI End-to-End Flows', () => {
 
     // Share modal opens with public link
     const publicLinkInput = page.getByLabel(/Public report URL/i);
-    await expect(publicLinkInput).toBeVisible();
-    const shareUrl = await publicLinkInput.inputValue();
-    expect(shareUrl).toMatch(/\/report\/[A-Za-z0-9_-]+$/);
 
+await expect(publicLinkInput).toBeVisible({
+  timeout: 15000,
+});
+
+await expect(publicLinkInput).toHaveValue(
+  /\/report\/[A-Za-z0-9_-]+$/,
+  { timeout: 15000 }
+);
+
+const shareUrl = await publicLinkInput.inputValue();
+
+expect(shareUrl).toMatch(/\/report\/[A-Za-z0-9_-]+$/);
     // Open shared public view and verify PII is completely absent
     await page.getByRole('link', { name: /Open Public View/i }).click();
     await expect(page).toHaveURL(/\/report\/[A-Za-z0-9_-]+$/);

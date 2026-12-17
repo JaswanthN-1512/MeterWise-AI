@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     llm_provider: str = "openai"
     openai_api_key: str = ""
     openai_intake_model: str = "gpt-4o-mini"
+    gemini_api_key: str = ""
+    gemini_model: str = ""
     llm_daily_budget_usd: float = 5.0
     llm_max_input_chars: int = 2000
     llm_timeout_seconds: int = 15

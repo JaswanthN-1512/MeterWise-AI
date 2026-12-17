@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.models.tables import LlmBudgetDaily
 
-MAX_INTAKE_INPUT_TOKENS = 2000
+MAX_INTAKE_INPUT_TOKENS = 8192
 MAX_INTAKE_OUTPUT_TOKENS = 900
 MAX_INTAKE_ATTEMPTS = 2  # 1 initial call + at most 1 retry
 ONE_MILLION = Decimal("1000000")
@@ -32,9 +32,25 @@ class DailyBudgetExhaustedError(Exception):
     """Raised when the $5/day LLM budget cap is reached or cannot be verified."""
 
 
-def get_intake_model_rates(model_name: str | None = None) -> tuple[Decimal, Decimal]:
-    target = (model_name or settings.openai_intake_model).strip().lower()
-    return INTAKE_MODEL_PRICING_PER_1M.get(target, FALLBACK_CEILING_RATES)
+def get_intake_model_rates(
+    model_name: str | None = None,
+) -> tuple[Decimal, Decimal]:
+
+    provider = settings.llm_provider.strip().lower()
+
+    if model_name is not None:
+        target = model_name.strip().lower()
+
+    elif provider == "gemini":
+        target = settings.gemini_model.strip().lower()
+
+    else:
+        target = settings.openai_intake_model.strip().lower()
+
+    return INTAKE_MODEL_PRICING_PER_1M.get(
+        target,
+        FALLBACK_CEILING_RATES,
+    )
 
 
 def compute_single_attempt_max_cost_usd(model_name: str | None = None) -> Decimal:
